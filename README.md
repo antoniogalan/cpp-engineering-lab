@@ -44,5 +44,7 @@ four positive controls and four rejected invalid uses.
 CMake/CTest 4.2.3 and Ninja 1.13.2 have also been validated with GCC 15.2.0:
 configuration, build and all five CTest tests passed in both Debug and Release.
 Each negative test compiled its positive control and rejected the intended
-invalid conversion. Clang and GitHub Actions have not been run locally.
+invalid conversion. The initial GitHub Actions run also passed all four matrix
+jobs (GCC and Clang, Debug and Release), as confirmed by the repository owner.
+The subsequent checkout action update still needs a CI run.
 No benchmarks are included.
