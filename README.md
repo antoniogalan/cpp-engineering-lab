@@ -5,6 +5,7 @@ Reproducible modern C++ engineering experiments accompanying LinkedIn articles.
 ## Experiments
 
 - [Units belong in types, not variable names](experiments/01-units-in-types/README.md)
+- [Copying the payload does not make iteration safe](experiments/02-copying-payload/README.md)
 
 ## Build and test
 
@@ -27,15 +28,14 @@ directories when switching compilers. GitHub Actions runs both compilers in
 Debug and Release on Ubuntu 24.04. Package versions follow that runner's apt
 repositories; the toolchain is not hermetically pinned.
 
-CTest runs one runtime test and four expected compilation failures. For each
-negative fixture it first builds a positive control from the same source, then
-builds the invalid variant. Both use the same CMake configuration, compiler,
-standard, include paths and interface target; only the invalid-use macro differs.
+CTest runs the experiments' runtime and expected compilation failure tests. For
+each negative fixture it first builds a positive control from the same source,
+then builds the invalid variant with the same compiler and configuration.
 Diagnostics are saved as `build/<preset>/*-{control,invalid}.log`.
-Negative targets are excluded from the normal build and tested serially to avoid
-concurrent build-tool invocations in the same directory.
+The fixture targets are excluded from the normal build and tested serially to
+avoid concurrent build-tool invocations in the same directory.
 
-## Local validation status
+## Experiment 01 validation history
 
 GCC 15.2.0: direct compilation and execution with `-std=c++20 -O0 -g` and
 `-std=c++20 -O3 -DNDEBUG`. Each configuration covers the example, runtime tests,
