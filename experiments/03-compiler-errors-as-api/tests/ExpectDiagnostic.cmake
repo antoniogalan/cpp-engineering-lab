@@ -1,0 +1,27 @@
+foreach(mode control invalid)
+  if(mode STREQUAL "control")
+    set(target "${CONTROL}")
+  else()
+    set(target "${INVALID}")
+  endif()
+
+  execute_process(COMMAND "${CMAKE_COMMAND}" --build "${BUILD_DIR}"
+    --config "${CONFIG}" --target "${target}"
+    RESULT_VARIABLE result OUTPUT_VARIABLE output ERROR_VARIABLE error)
+  set(log "${BUILD_DIR}/${INVALID}-${mode}.log")
+  file(WRITE "${log}" "${output}\n${error}")
+
+  if(mode STREQUAL "control")
+    if(NOT result STREQUAL "0")
+      message(FATAL_ERROR "Positive control failed. See ${log}\n${output}\n${error}")
+    endif()
+  else()
+    if(NOT result MATCHES "^[0-9]+$" OR result STREQUAL "0")
+      message(FATAL_ERROR "Expected a failing object compilation. See ${log}")
+    endif()
+    string(FIND "${output}\n${error}" "${EVIDENCE}" evidence_position)
+    if(evidence_position EQUAL -1)
+      message(FATAL_ERROR "Build failed without the expected fixture evidence. See ${log}\n${output}\n${error}")
+    endif()
+  endif()
+endforeach()

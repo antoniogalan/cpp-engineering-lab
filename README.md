@@ -6,6 +6,7 @@ Reproducible modern C++ engineering experiments accompanying LinkedIn articles.
 
 - [Units belong in types, not variable names](experiments/01-units-in-types/README.md)
 - [Copying the payload does not make iteration safe](experiments/02-copying-payload/README.md)
+- [Compiler errors are part of your API](experiments/03-compiler-errors-as-api/README.md)
 
 ## Build and test
 
